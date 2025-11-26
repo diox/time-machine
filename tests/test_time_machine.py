@@ -473,6 +473,12 @@ def test_destination_datetime_naive():
     assert time.time() == EPOCH + 120.0
 
 
+def test_destination_datetime_microseconds():
+    target = EPOCH_DATETIME.replace(microsecond=975982)
+    with time_machine.travel(target, tick=False):
+        assert time.time() == target.timestamp()
+
+
 @time_machine.travel(EPOCH_DATETIME.date())
 def test_destination_date():
     assert time.time() == EPOCH
